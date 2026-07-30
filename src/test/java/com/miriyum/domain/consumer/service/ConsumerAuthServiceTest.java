@@ -15,6 +15,7 @@ import com.miriyum.domain.auth.exception.AuthErrorCode;
 import com.miriyum.domain.auth.jwt.JwtTokenProvider;
 import com.miriyum.domain.auth.jwt.TokenNamespace;
 import com.miriyum.domain.auth.jwt.TokenPair;
+import com.miriyum.domain.auth.password.PasswordPolicy;
 import com.miriyum.domain.consumer.dto.request.ConsumerSignUpRequest;
 import com.miriyum.domain.consumer.entity.ConsumerAccount;
 import com.miriyum.domain.consumer.repository.ConsumerAccountRepository;
@@ -43,13 +44,14 @@ class ConsumerAuthServiceTest {
     private JwtTokenProvider jwtTokenProvider;
 
     private final NicknamePolicy nicknamePolicy = new NicknamePolicy();
+    private final PasswordPolicy passwordPolicy = new PasswordPolicy();
 
     private ConsumerAuthService consumerAuthService;
 
     @BeforeEach
     void setUp() {
         consumerAuthService = new ConsumerAuthService(
-                consumerAccountRepository, passwordEncoder, jwtTokenProvider, nicknamePolicy, true);
+                consumerAccountRepository, passwordEncoder, jwtTokenProvider, nicknamePolicy, passwordPolicy, true);
     }
 
     @Test
@@ -73,9 +75,9 @@ class ConsumerAuthServiceTest {
     void signUpSucceedsAndNormalizesNickname() {
         // given
         ConsumerSignUpRequest request = new ConsumerSignUpRequest(
-                "user@example.com", "password123", "password123",
+                "user@example.com", "Password123!", "Password123!",
                 "email-ref", "identity-ref", "  새 닉네임  ");
-        given(passwordEncoder.encode("password123")).willReturn("hashed");
+        given(passwordEncoder.encode("Password123!")).willReturn("hashed");
         given(consumerAccountRepository.saveAndFlush(any(ConsumerAccount.class)))
                 .willAnswer(invocation -> invocation.getArgument(0));
 
@@ -95,7 +97,7 @@ class ConsumerAuthServiceTest {
     void rejectsSignUpWhenIdentityVerificationStubDisabled() {
         // given
         ConsumerAuthService serviceWithStubDisabled = new ConsumerAuthService(
-                consumerAccountRepository, passwordEncoder, jwtTokenProvider, nicknamePolicy, false);
+                consumerAccountRepository, passwordEncoder, jwtTokenProvider, nicknamePolicy, passwordPolicy, false);
         ConsumerSignUpRequest request = new ConsumerSignUpRequest(
                 "user@example.com", "password123", "password123",
                 "email-ref", "identity-ref", "닉네임");
@@ -113,6 +115,21 @@ class ConsumerAuthServiceTest {
         // given
         ConsumerSignUpRequest request = new ConsumerSignUpRequest(
                 "user@example.com", "password123", "different456",
+                "email-ref", "identity-ref", "닉네임");
+
+        // when & then
+        assertThatThrownBy(() -> consumerAuthService.signUp(request))
+                .isInstanceOf(ServiceException.class)
+                .extracting(exception -> ((ServiceException) exception).getErrorCode())
+                .isEqualTo(CommonErrorCode.VALIDATION_FAILED);
+    }
+
+    @Test
+    @DisplayName("영문 소문자와 숫자 2종만 포함한 비밀번호로 가입하면 검증 오류를 던진다")
+    void rejectsSignUpWithWeakPassword() {
+        // given
+        ConsumerSignUpRequest request = new ConsumerSignUpRequest(
+                "user@example.com", "password123", "password123",
                 "email-ref", "identity-ref", "닉네임");
 
         // when & then
@@ -171,6 +188,28 @@ class ConsumerAuthServiceTest {
         // then
         assertThat(tokenPair.accessToken()).isEqualTo("access-token-value");
         assertThat(tokenPair.refreshToken()).isEqualTo("refresh-token-value");
+    }
+
+    @Test
+    @DisplayName("NFD로 입력한 비밀번호도 NFC로 정규화한 뒤 비교한다")
+    void loginNormalizesPasswordToNfcBeforeMatching() {
+        // given: 가입 시 NFC로 저장된 비밀번호를, 로그인 시 NFD(자음+모음 분리)로 입력한 상황
+        String nfcPassword = "password123가";
+        String nfdPassword = java.text.Normalizer.normalize(nfcPassword, java.text.Normalizer.Form.NFD);
+        ConsumerAccount account = ConsumerAccount.create("user@example.com", "hashed", "닉네임");
+        LoginRequest request = new LoginRequest("user@example.com", nfdPassword);
+        given(consumerAccountRepository.findByEmail("user@example.com")).willReturn(Optional.of(account));
+        given(passwordEncoder.matches(nfcPassword, "hashed")).willReturn(true);
+        given(jwtTokenProvider.generateAccessToken(eq(TokenNamespace.CONSUMER), any()))
+                .willReturn("access-token-value");
+        given(jwtTokenProvider.generateRefreshToken(eq(TokenNamespace.CONSUMER), any()))
+                .willReturn("refresh-token-value");
+
+        // when
+        TokenPair tokenPair = consumerAuthService.login(request);
+
+        // then: NFD 원문이 아니라 NFC로 정규화된 값으로 matches()를 호출했기 때문에 성공한다
+        assertThat(tokenPair.accessToken()).isEqualTo("access-token-value");
     }
 
     @Test
