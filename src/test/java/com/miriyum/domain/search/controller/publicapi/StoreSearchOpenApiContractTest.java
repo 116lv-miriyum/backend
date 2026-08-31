@@ -20,8 +20,7 @@ class StoreSearchOpenApiContractTest {
     @Test
     void publicRoutesParametersAndResponseFieldsMatchRuntimeContract() throws Exception {
         Map<String, Object> document;
-        try (InputStream input = Files.newInputStream(Path.of(
-                "..", "docs", "specs", "store-search", "openapi.yaml"))) {
+        try (InputStream input = Files.newInputStream(Path.of("docs", "specs", "store-search", "openapi.yaml"))) {
             document = new Yaml().load(input);
         }
         Map<String, Object> paths = map(document.get("paths"));

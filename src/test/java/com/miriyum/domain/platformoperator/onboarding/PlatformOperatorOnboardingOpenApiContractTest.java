@@ -14,8 +14,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class PlatformOperatorOnboardingOpenApiContractTest {
 
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "platform-operator-onboarding-review", "openapi.yaml");
+    private static final Path CONTRACT = Path.of("docs", "specs", "platform-operator-onboarding-review", "openapi.yaml");
     private static final Set<String> PATHS = Set.of(
             "/api/v1/platform-operators/onboarding-review-cases",
             "/api/v1/platform-operators/onboarding-review-cases/{caseId}",

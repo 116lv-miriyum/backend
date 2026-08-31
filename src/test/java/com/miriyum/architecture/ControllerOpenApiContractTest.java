@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class ControllerOpenApiContractTest {
 
-    private static final Path SPECS_ROOT = Path.of("..", "docs", "specs");
+    private static final Path SPECS_ROOT = Path.of("docs", "specs");
 
     @Test
     void activeFeatureOpenApiOperationsExactlyMatchSpringRoutes() throws IOException {

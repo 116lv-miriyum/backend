@@ -15,7 +15,7 @@ class StoreOpenApiContractTest {
 
     @Test
     void managedStoreCollectionDefinesOwnedStoreListResponse() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);
@@ -45,8 +45,7 @@ class StoreOpenApiContractTest {
     @Test
     void storeRegistrationRequiresJsonApplicationAndPrivateEvidence()
             throws IOException {
-        Map<String, Object> document = document(Path.of(
-                "..", "docs", "specs", "store-onboarding", "openapi.yaml"));
+        Map<String, Object> document = document(Path.of("docs", "specs", "store-onboarding", "openapi.yaml"));
         Map<String, Object> paths = map(document.get("paths"));
         Map<String, Object> post = map(map(
                 paths.get("/api/v1/store-operators/stores")).get("post"));
@@ -94,15 +93,14 @@ class StoreOpenApiContractTest {
     @Test
     void managedStoreGeocodingAndFailureResponsesMatchControllerContract()
             throws IOException {
-        Map<String, Object> onboardingDocument = document(Path.of(
-                "..", "docs", "specs", "store-onboarding", "openapi.yaml"));
+        Map<String, Object> onboardingDocument = document(Path.of("docs", "specs", "store-onboarding", "openapi.yaml"));
         Map<String, Object> onboardingPaths = map(onboardingDocument.get("paths"));
         Map<String, Object> registration =
                 map(onboardingPaths.get("/api/v1/store-operators/stores"));
         assertThat(map(map(registration.get("post")).get("responses")))
                 .containsKeys("400", "503");
 
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document = document(contract);
 
         Map<String, Object> paths = map(document.get("paths"));

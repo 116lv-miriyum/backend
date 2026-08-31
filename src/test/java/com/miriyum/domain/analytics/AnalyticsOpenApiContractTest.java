@@ -14,8 +14,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class AnalyticsOpenApiContractTest {
 
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "analytics", "openapi.yaml");
+    private static final Path CONTRACT = Path.of("docs", "specs", "analytics", "openapi.yaml");
     private static final String DASHBOARD_PATH =
             "/api/v1/store-operators/stores/{storeId}/dashboard-statistics";
 

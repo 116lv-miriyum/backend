@@ -18,14 +18,14 @@ class PlatformOperatorReauthenticationConfigurationTest {
         assertThat(properties.getProperty("miriyum.platform-operator.reauthentication-fingerprint-secret"))
                 .isEqualTo("${" + ENVIRONMENT_NAME + ":}");
 
-        assertThat(Files.readString(Path.of("..", "deploy", ".env.example")))
+        assertThat(Files.readString(Path.of("deploy", ".env.example")))
                 .contains(ENVIRONMENT_NAME + "=");
-        assertThat(Files.readString(Path.of("..", "deploy", "local", ".env.example")))
+        assertThat(Files.readString(Path.of("deploy", "local", ".env.example")))
                 .contains(ENVIRONMENT_NAME + "=");
-        assertThat(Files.readString(Path.of("..", "deploy", "docker-compose.prod.yml")))
+        assertThat(Files.readString(Path.of("deploy", "docker-compose.prod.yml")))
                 .contains(ENVIRONMENT_NAME + ": \"${" + ENVIRONMENT_NAME + ":?" + ENVIRONMENT_NAME
                         + " is required}\"");
-        assertThat(Files.readString(Path.of("..", "deploy", "local", "docker-compose.dev.yml")))
+        assertThat(Files.readString(Path.of("deploy", "local", "docker-compose.dev.yml")))
                 .contains(ENVIRONMENT_NAME + ": ${" + ENVIRONMENT_NAME + "}");
     }
 }

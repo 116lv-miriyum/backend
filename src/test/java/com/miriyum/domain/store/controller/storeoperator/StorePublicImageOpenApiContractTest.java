@@ -80,7 +80,7 @@ class StorePublicImageOpenApiContractTest {
     }
 
     private Map<String, Object> openApi() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         try (InputStream input = Files.newInputStream(contract)) {
             return new Yaml().load(input);
         }

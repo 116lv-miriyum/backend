@@ -13,8 +13,8 @@ class StagingRateLimitBypassComposeConfigurationTest {
     @Test
     @DisplayName("staging Compose는 환경을 고정하고 단일 IP를 빈 기본값으로 backend에 전달한다")
     void forwardsFailClosedStagingRateLimitBypassConfiguration() throws IOException {
-        String compose = Files.readString(Path.of("../deploy/docker-compose.prod.yml"));
-        String environmentExample = Files.readString(Path.of("../deploy/.env.example"));
+        String compose = Files.readString(Path.of("deploy/docker-compose.prod.yml"));
+        String environmentExample = Files.readString(Path.of("deploy/.env.example"));
 
         assertThat(compose)
                 .contains("MIRIYUM_RUNTIME_ENVIRONMENT: staging")

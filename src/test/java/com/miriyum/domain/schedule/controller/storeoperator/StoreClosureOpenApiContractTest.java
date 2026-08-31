@@ -13,7 +13,7 @@ class StoreClosureOpenApiContractTest {
     @Test
     void schedulePublicationConditionsDeclareEffectiveAtInEachLocalSchema()
             throws Exception {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);
@@ -34,7 +34,7 @@ class StoreClosureOpenApiContractTest {
     }
 
     @Test void documentsAllSixOperatorRoutesAndNoBatchHttpRoute() throws Exception {
-        String yaml = Files.readString(Path.of("..", "docs", "specs", "store-search", "openapi.yaml"));
+        String yaml = Files.readString(Path.of("docs", "specs", "store-search", "openapi.yaml"));
         assertThat(yaml).contains(
                 "/api/v1/store-operators/stores/{storeId}/regular-closures:",
                 "/api/v1/store-operators/stores/{storeId}/regular-closures/{version}/publications:",
@@ -47,7 +47,7 @@ class StoreClosureOpenApiContractTest {
 
     @Test
     void temporaryClosureEndChangeRequiresReason() throws Exception {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);

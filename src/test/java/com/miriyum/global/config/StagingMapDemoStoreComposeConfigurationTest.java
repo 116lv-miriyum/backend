@@ -11,8 +11,8 @@ class StagingMapDemoStoreComposeConfigurationTest {
 
     @Test
     void forwardsTheStagingOnlyMapDemoFlagFailClosed() throws IOException {
-        String compose = Files.readString(Path.of("../deploy/docker-compose.prod.yml"));
-        String environmentExample = Files.readString(Path.of("../deploy/.env.example"));
+        String compose = Files.readString(Path.of("deploy/docker-compose.prod.yml"));
+        String environmentExample = Files.readString(Path.of("deploy/.env.example"));
 
         assertThat(compose)
                 .contains("MIRIYUM_RUNTIME_ENVIRONMENT: staging")

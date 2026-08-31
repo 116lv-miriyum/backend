@@ -15,8 +15,8 @@ import org.junit.jupiter.api.Test;
 class ActiveApiDocumentationUrlTest {
 
     private static final List<Path> ACTIVE_DOCUMENTATION_ROOTS = List.of(
-            Path.of("..", "docs", "specs"),
-            Path.of("..", "handoff")
+            Path.of("docs", "specs"),
+            Path.of("handoff")
     );
     private static final Pattern INLINE_CODE = Pattern.compile("`([^`]+)`");
     private static final Pattern LEGACY_URL = Pattern.compile(

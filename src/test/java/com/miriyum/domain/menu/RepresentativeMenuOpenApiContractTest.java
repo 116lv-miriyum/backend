@@ -65,7 +65,7 @@ class RepresentativeMenuOpenApiContractTest {
     }
 
     private static Map<String, Object> load() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         try (InputStream input = Files.newInputStream(contract)) {
             return map(new Yaml().load(input));
         }

@@ -16,7 +16,7 @@ class MenuOpenApiContractTest {
     @Test
     void menuPublicationConditionsDeclareEffectiveAtInEachLocalSchema()
             throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);
@@ -39,7 +39,7 @@ class MenuOpenApiContractTest {
     @Test
     void managementLifecycleAndStructuredDisclosureMatchControllerContract()
             throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);
@@ -91,7 +91,7 @@ class MenuOpenApiContractTest {
 
     @Test
     void menuImageSlotMatchesPublicImageUploadContract() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "store-search", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "store-search", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);

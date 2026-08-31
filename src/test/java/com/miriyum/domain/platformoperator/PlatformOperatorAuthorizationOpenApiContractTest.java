@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
 class PlatformOperatorAuthorizationOpenApiContractTest {
-    private static final Path SPECS = Path.of("..", "docs", "specs");
+    private static final Path SPECS = Path.of("docs", "specs");
     private static final String PATH = "/api/v1/platform-operators/reauthentication-approvals";
 
     @Test

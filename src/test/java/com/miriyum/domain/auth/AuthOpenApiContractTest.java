@@ -12,8 +12,7 @@ import org.junit.jupiter.api.Test;
 
 class AuthOpenApiContractTest {
 
-    private static final Path AUTH_OPEN_API = Path.of(
-            "..", "docs", "specs", "auth-account", "openapi.yaml");
+    private static final Path AUTH_OPEN_API = Path.of("docs", "specs", "auth-account", "openapi.yaml");
 
     @Test
     @DisplayName("로그아웃은 Refresh 쿠키가 없어도 멱등적으로 종료할 수 있다")

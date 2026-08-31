@@ -14,8 +14,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class PickupOpenApiContractTest {
 
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "menu-hold-pickup", "openapi.yaml");
+    private static final Path CONTRACT = Path.of("docs", "specs", "menu-hold-pickup", "openapi.yaml");
 
     @Test
     void pickupRoutesAndSchemasKeepTheApprovedPublicShape() throws IOException {
@@ -190,8 +189,7 @@ class PickupOpenApiContractTest {
 
     @Test
     void canonicalPolicyPinsAcquireRestoreAndCancellationCutoff() throws IOException {
-        String spec = Files.readString(Path.of(
-                "..", "docs", "specs", "menu-hold-pickup", "spec.md"));
+        String spec = Files.readString(Path.of("docs", "specs", "menu-hold-pickup", "spec.md"));
         assertThat(spec)
                 .contains("`acquireOperationId`")
                 .contains("`sourceAcquireOperationId`")

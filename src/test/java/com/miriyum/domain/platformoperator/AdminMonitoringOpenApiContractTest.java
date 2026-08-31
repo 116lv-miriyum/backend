@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
 class AdminMonitoringOpenApiContractTest {
-    private static final Path SPECS = Path.of("..", "docs", "specs");
+    private static final Path SPECS = Path.of("docs", "specs");
     private static final String LIST = "/api/v1/platform-operators/monitoring-cases";
     private static final String DETAIL =
             "/api/v1/platform-operators/monitoring-cases/{caseType}/{caseId}";

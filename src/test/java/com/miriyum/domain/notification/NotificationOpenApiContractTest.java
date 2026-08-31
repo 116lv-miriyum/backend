@@ -18,8 +18,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class NotificationOpenApiContractTest {
 
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "notification", "openapi.yaml");
+    private static final Path CONTRACT = Path.of("docs", "specs", "notification", "openapi.yaml");
     private static final String NOTIFICATION_EVENTS_PATH =
             "/api/v1/consumers/me/notification-events";
     private static final String UNREAD_COUNT_PATH =

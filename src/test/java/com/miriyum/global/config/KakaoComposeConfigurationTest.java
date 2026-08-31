@@ -13,8 +13,8 @@ class KakaoComposeConfigurationTest {
     @Test
     @DisplayName("카카오 state와 가입 티켓 비밀값을 빈 문자열로 컨테이너에 전달하지 않는다")
     void forwardsKakaoSecretsToContainers() throws IOException {
-        assertComposeDefinesKakaoSecrets("../deploy/docker-compose.prod.yml");
-        assertComposeDefinesKakaoSecrets("../deploy/local/docker-compose.dev.yml");
+        assertComposeDefinesKakaoSecrets("deploy/docker-compose.prod.yml");
+        assertComposeDefinesKakaoSecrets("deploy/local/docker-compose.dev.yml");
     }
 
     private void assertComposeDefinesKakaoSecrets(String composePath) throws IOException {

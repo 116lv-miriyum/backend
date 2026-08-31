@@ -22,14 +22,14 @@ class StoreReservationPaymentStatusOpenApiContractTest {
     void storeOperatorAudiencePublishesStrictReservationPaymentStatusContract()
             throws IOException {
         Map<String, Object> audience = load(
-                Path.of("..", "docs", "specs", "store-operator-openapi.yaml"));
+                Path.of("docs", "specs", "store-operator-openapi.yaml"));
         assertThat(map(map(audience.get("paths")).get(PATH)))
                 .containsEntry("$ref", "./store-payment-status/openapi.yaml#/paths/"
                         + "~1api~1v1~1store-operators~1stores~1{storeId}~1reservations"
                         + "~1{reservationId}~1payment-status");
 
         Map<String, Object> contract = load(
-                Path.of("..", "docs", "specs", "store-payment-status", "openapi.yaml"));
+                Path.of("docs", "specs", "store-payment-status", "openapi.yaml"));
         Map<String, Object> operation = map(map(map(contract.get("paths")).get(PATH)).get("get"));
 
         assertThat(operation).containsEntry("operationId", "getStoreReservationPaymentStatus");

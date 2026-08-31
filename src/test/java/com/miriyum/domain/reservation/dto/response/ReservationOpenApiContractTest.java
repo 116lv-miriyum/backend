@@ -19,7 +19,7 @@ class ReservationOpenApiContractTest {
     @Test
     void publicReservationApiMatrixKeepsAllTwelveMvp1OperationsExplicit() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
         List<OperationContract> contracts = List.of(
@@ -94,7 +94,7 @@ class ReservationOpenApiContractTest {
                 )
                 .containsAll(contracts.stream().map(OperationContract::path).toList());
         Map<String, Object> aggregate = load(
-                Path.of("..", "docs", "specs", "mvp1-openapi.yaml")
+                Path.of("docs", "specs", "mvp1-openapi.yaml")
         );
         Map<String, Object> aggregatePaths = map(aggregate.get("paths"));
         assertThat(contracts).hasSize(12).allSatisfy(contract -> {
@@ -148,7 +148,7 @@ class ReservationOpenApiContractTest {
     void mvp1ReservationCreationProjectionKeepsImplementedResponsesOnly() throws IOException {
         String reservationsPath = "/api/v1/consumers/me/reservations";
         Map<String, Object> reservation = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> canonicalPath = map(map(reservation.get("paths")).get(reservationsPath));
         Map<String, Object> canonicalPost = map(canonicalPath.get("post"));
@@ -158,7 +158,7 @@ class ReservationOpenApiContractTest {
                 .satisfies(conflict -> assertThat(map(conflict))
                         .containsEntry("$ref", "#/components/responses/ReservationCreationConflict"));
 
-        Map<String, Object> mvp1 = load(Path.of("..", "docs", "specs", "mvp1-openapi.yaml"));
+        Map<String, Object> mvp1 = load(Path.of("docs", "specs", "mvp1-openapi.yaml"));
         assertThat(map(map(mvp1.get("paths")).get(reservationsPath)))
                 .containsOnlyKeys("$ref")
                 .containsEntry(
@@ -229,7 +229,7 @@ class ReservationOpenApiContractTest {
     @Test
     void reservationRequestExposesImmutableCreationPaymentPreparationSnapshot() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> schemas = map(map(document.get("components")).get("schemas"));
         Map<String, Object> request = map(schemas.get("ReservationRequest"));
@@ -262,7 +262,7 @@ class ReservationOpenApiContractTest {
     @Test
     void reservationRequestExposesDurablyRecordedAbandonmentIntent() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> schemas = map(map(document.get("components")).get("schemas"));
         Map<String, Object> request = map(schemas.get("ReservationRequest"));
@@ -275,7 +275,7 @@ class ReservationOpenApiContractTest {
     @Test
     void depositRequestOperationsAreRuntimeActiveAndExposeStrictContracts() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
         String requestPath =
@@ -378,7 +378,7 @@ class ReservationOpenApiContractTest {
         assertThat(list(map(map(request.get("properties")).get("reservation")).get("oneOf")))
                 .hasSize(2);
 
-        Map<String, Object> mvp1 = load(Path.of("..", "docs", "specs", "mvp1-openapi.yaml"));
+        Map<String, Object> mvp1 = load(Path.of("docs", "specs", "mvp1-openapi.yaml"));
         assertThat(map(mvp1.get("paths"))).doesNotContainKeys(
                 requestPath,
                 finalizationPath,
@@ -389,7 +389,7 @@ class ReservationOpenApiContractTest {
     @Test
     void storeReservationDetailDocumentsPositivePathIdsAndBadRequest() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> operation = map(map(map(document.get("paths")).get(
                 "/api/v1/store-operators/stores/{storeId}/reservations/{reservationId}"
@@ -409,7 +409,7 @@ class ReservationOpenApiContractTest {
                 );
 
         Map<String, Object> common = load(
-                Path.of("..", "docs", "specs", "mvp1-common", "openapi.yaml")
+                Path.of("docs", "specs", "mvp1-common", "openapi.yaml")
         );
         assertThat(map(map(map(common.get("components")).get("schemas")).get("PublicId")))
                 .containsEntry("type", "string")
@@ -419,7 +419,7 @@ class ReservationOpenApiContractTest {
     @Test
     void missingStoreResponsesMatchRuntimeErrors() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
 
@@ -473,7 +473,7 @@ class ReservationOpenApiContractTest {
     @Test
     void reservationCreationConflictKeepsPaymentErrorsOutOfSharedConsumers() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> operation = map(map(map(document.get("paths")).get(
                 "/api/v1/consumers/me/reservations"
@@ -507,7 +507,7 @@ class ReservationOpenApiContractTest {
                 .doesNotContainKey("ReservationConflict");
 
         Map<String, Object> storeSearch = load(
-                Path.of("..", "docs", "specs", "store-search", "openapi.yaml")
+                Path.of("docs", "specs", "store-search", "openapi.yaml")
         );
         Map<String, Object> alternativeSearch = map(map(map(storeSearch.get("paths")).get(
                 "/api/v1/stores/{storeId}/menus/{menuId}/alternative-searches"
@@ -541,7 +541,7 @@ class ReservationOpenApiContractTest {
     @Test
     void reservationProducersDocumentNotificationSourceEventConflict() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
         List<Map<String, Object>> producers = List.of(
@@ -570,7 +570,7 @@ class ReservationOpenApiContractTest {
     @Test
     void consumerHistoryIsReservationOwnedWithCanonicalTimeShape() throws IOException {
         Map<String, Object> reservation = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
 
         Map<String, Object> reservationSchemas =
@@ -633,7 +633,7 @@ class ReservationOpenApiContractTest {
     @Test
     void qrCheckInAndNoShowOperationsKeepStrictLaterStageContracts() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
         List<OperationContract> contracts = List.of(
@@ -704,7 +704,7 @@ class ReservationOpenApiContractTest {
 
     @Test
     void perStoreTimeAndLegacyCustomerResponseRemainExplicit() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "reservation", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "reservation", "openapi.yaml");
         Map<String, Object> document = load(contract);
 
         Map<String, Object> schemas = map(map(document.get("components")).get("schemas"));
@@ -742,7 +742,7 @@ class ReservationOpenApiContractTest {
     @Test
     void operatorTimePolicyLifecycleUsesCanonicalVersionedContracts() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
 
@@ -795,7 +795,7 @@ class ReservationOpenApiContractTest {
                 .contains("RESERVATION_010");
 
         Map<String, Object> aggregate = load(
-                Path.of("..", "docs", "specs", "mvp1-openapi.yaml")
+                Path.of("docs", "specs", "mvp1-openapi.yaml")
         );
         Map<String, Object> aggregatePaths = map(aggregate.get("paths"));
         assertThat(map(aggregatePaths.get(draftsPath)))
@@ -825,7 +825,7 @@ class ReservationOpenApiContractTest {
     @Test
     void capacityRequestAndResponseRequirePositivePeopleAndAllowZeroTeams() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> schemas = map(map(document.get("components")).get("schemas"));
         Map<String, Object> requestProperties = map(
@@ -857,7 +857,7 @@ class ReservationOpenApiContractTest {
     @Test
     void cancellationOperationsKeepReasonAndDetailContractsExplicit() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> paths = map(document.get("paths"));
         Map<String, Object> consumerOperation = map(map(paths.get(
@@ -926,7 +926,7 @@ class ReservationOpenApiContractTest {
     @Test
     void fulfillmentOperationResolvesStrictBodyAndAllConflictExamples() throws IOException {
         Map<String, Object> document = load(
-                Path.of("..", "docs", "specs", "reservation", "openapi.yaml")
+                Path.of("docs", "specs", "reservation", "openapi.yaml")
         );
         Map<String, Object> operation = map(map(map(document.get("paths")).get(
                 "/api/v1/store-operators/stores/{storeId}"

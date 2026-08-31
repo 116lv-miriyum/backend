@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 
 class ApiUrlConventionTest {
 
-    private static final Path SPECS_ROOT = Path.of("..", "docs", "specs");
+    private static final Path SPECS_ROOT = Path.of("docs", "specs");
 
     @Test
     void rejectsMisplacedAudienceScopeAndSingularResources() {

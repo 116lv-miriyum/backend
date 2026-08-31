@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.yaml.snakeyaml.Yaml;
 
 class PlatformOperatorOpenApiContractTest {
-    private static final Path SPECS = Path.of("..", "docs", "specs");
+    private static final Path SPECS = Path.of("docs", "specs");
     private static final Set<String> AUTH_PATHS = Set.of(
             "/api/v1/platform-operators/auth/sessions",
             "/api/v1/platform-operators/auth/token-refreshes",

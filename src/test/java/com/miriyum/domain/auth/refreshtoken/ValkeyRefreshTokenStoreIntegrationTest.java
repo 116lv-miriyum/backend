@@ -802,7 +802,7 @@ class ValkeyRefreshTokenStoreIntegrationTest {
     }
 
     private String deploymentOccurrenceCounterBackfillScript() throws IOException {
-        String deployScript = Files.readString(Path.of("..", "deploy", "deploy.sh"));
+        String deployScript = Files.readString(Path.of("deploy", "deploy.sh"));
         String startDelimiter = "REDISCLI_AUTH=\"$MIRIYUM_VALKEY_PASSWORD\" valkey-cli --raw EVAL \"";
         int scriptStart = deployScript.indexOf(startDelimiter);
         int scriptEnd = deployScript.indexOf("\" 3 \"$counter_key\"", scriptStart);

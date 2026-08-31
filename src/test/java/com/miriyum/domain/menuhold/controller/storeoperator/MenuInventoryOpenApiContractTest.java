@@ -15,7 +15,7 @@ class MenuInventoryOpenApiContractTest {
 
     @Test
     void menuHoldAvailabilityUsesServerResolvedIntervalContract() throws IOException {
-        Path contract = Path.of("..", "docs", "specs", "menu-hold-pickup", "openapi.yaml");
+        Path contract = Path.of("docs", "specs", "menu-hold-pickup", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {
             document = new Yaml().load(input);
@@ -49,7 +49,7 @@ class MenuInventoryOpenApiContractTest {
 
     @Test
     void operatorRoutesAndOvernightDatesMatchTheHttpContract() throws IOException {
-        Path contract = Path.of("..", "docs", "specs",
+        Path contract = Path.of("docs", "specs",
                 "menu-hold-pickup", "openapi.yaml");
         Map<String, Object> document;
         try (InputStream input = Files.newInputStream(contract)) {

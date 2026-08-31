@@ -12,7 +12,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class PaymentOpenApiContractTest {
 
-    private static final Path SPECS = Path.of("..", "docs", "specs");
+    private static final Path SPECS = Path.of("docs", "specs");
     private static final Set<String> CONSUMER_PATHS = Set.of(
             "/api/v1/consumers/me/payments",
             "/api/v1/consumers/me/payments/{paymentId}",

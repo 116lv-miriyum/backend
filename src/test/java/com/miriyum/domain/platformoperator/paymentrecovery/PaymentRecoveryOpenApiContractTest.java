@@ -13,8 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
 class PaymentRecoveryOpenApiContractTest {
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "payment-recovery", "openapi.yaml");
+    private static final Path CONTRACT = Path.of("docs", "specs", "payment-recovery", "openapi.yaml");
     private static final Set<String> PATHS = Set.of(
             "/api/v1/platform-operators/payment-recovery-cases",
             "/api/v1/platform-operators/payment-recovery-cases/pending-additional-approvals",

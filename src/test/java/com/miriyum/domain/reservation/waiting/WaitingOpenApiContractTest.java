@@ -15,10 +15,8 @@ import org.yaml.snakeyaml.Yaml;
 
 class WaitingOpenApiContractTest {
 
-    private static final Path CONTRACT = Path.of(
-            "..", "docs", "specs", "waiting", "openapi.yaml");
-    private static final Path SPEC = Path.of(
-            "..", "docs", "specs", "waiting", "spec.md");
+    private static final Path CONTRACT = Path.of("docs", "specs", "waiting", "openapi.yaml");
+    private static final Path SPEC = Path.of("docs", "specs", "waiting", "spec.md");
     private static final String SETTINGS_PATH =
             "/api/v1/store-operators/stores/{storeId}/waiting-settings";
     private static final String DISABLE_IMPACT_PATH = SETTINGS_PATH + "/deactivation-impact";

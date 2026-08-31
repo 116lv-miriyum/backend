@@ -16,7 +16,7 @@ import org.yaml.snakeyaml.Yaml;
 
 class AudienceOpenApiContractTest {
 
-    private static final Path SPECS = Path.of("..", "docs", "specs");
+    private static final Path SPECS = Path.of("docs", "specs");
     private static final Set<String> NON_FEATURE_OPENAPI_FILES =
             Set.of("mvp1-common/openapi.yaml");
     private static final Set<String> PAYMENT_PATHS = Set.of(

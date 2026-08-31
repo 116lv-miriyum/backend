@@ -181,8 +181,8 @@ class WaitingConversionCompensationServiceTest {
     @Test
     void compensationWorkerPropertiesReachProductionDeployment() throws Exception {
         String application = Files.readString(Path.of("src", "main", "resources", "application.yml"));
-        String environment = Files.readString(Path.of("..", "deploy", ".env.example"));
-        String compose = Files.readString(Path.of("..", "deploy", "docker-compose.prod.yml"));
+        String environment = Files.readString(Path.of("deploy", ".env.example"));
+        String compose = Files.readString(Path.of("deploy", "docker-compose.prod.yml"));
 
         assertThat(application)
                 .contains("enabled: ${MIRIYUM_WAITING_COMPENSATION_ENABLED:true}")
